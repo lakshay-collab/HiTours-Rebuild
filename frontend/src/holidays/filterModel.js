@@ -147,7 +147,7 @@ export const applyFilters = (products, sel, mode = 'holidays', except) =>
 
 const countBy = (list, fn) => list.reduce((m, p) => { fn(p).forEach((k) => { m[k] = (m[k] || 0) + 1; }); return m; }, {});
 
-export function buildFacets(products, sel, mode = 'holidays') {
+export function buildFacets(products, sel, mode = 'holidays', minDays) {
   const pool = (g) => applyFilters(products, sel, mode, g);
   const themes = (p) => themesOf(p, mode);
   const countryAll = countBy(products, countriesOf);
@@ -165,7 +165,7 @@ export function buildFacets(products, sel, mode = 'holidays') {
     theme: Object.keys(themeAll).sort((a, b) => rank(a) - rank(b) || byCount(themeAll)(a, b)).map((v) => ({ value: v, label: v, count: themeNow[v] || 0, icon: themeIcon(v) })),
     experience: Object.keys(expAll).sort(byCount(expAll)).map((v) => ({ value: v, label: v, count: expNow[v] || 0, icon: themeIcon(v) })),
     place: Object.keys(placeAll).sort(byCount(placeAll)).map((v) => ({ value: v, label: v, count: placeNow[v] || 0 })),
-    days: DURATIONS.map((d) => ({ value: d.key, label: d.label, count: pool('days').filter((p) => p.days >= d.min && p.days <= d.max).length })),
+    days: DURATIONS.filter((d) => !minDays || d.max >= minDays).map((d) => ({ value: d.key, label: d.label, count: pool('days').filter((p) => p.days >= d.min && p.days <= d.max).length })),
     price: PRICES.map((d) => ({ value: d.key, label: d.label, count: pool('price').filter((p) => p.price >= d.min && p.price <= d.max).length })),
     stars: STARS.map((d) => ({ value: d.key, label: d.label, count: pool('stars').filter((p) => starsOf(p).includes(d.key)).length })).filter((d) => products.some((p) => starsOf(p).includes(d.value)))
   };

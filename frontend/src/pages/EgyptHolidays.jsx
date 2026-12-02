@@ -136,7 +136,7 @@ export default function EgyptHolidays({ d = egyptHolidays }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const [rise] = useState(() => { if (risenPaths.size && !risenPaths.has(holidaysPath)) return false; risenPaths.add(holidaysPath); return true; });
 
-  const facets = useMemo(() => buildFacets(products, sel, mode), [products, sel, mode]);
+  const facets = useMemo(() => buildFacets(products, sel, mode, d.minDays), [products, sel, mode, d.minDays]);
   const list = useMemo(() => {
     const f = applyFilters(products, sel, mode);
     return sort ? [...f].sort(sortFns[sort]) : f;

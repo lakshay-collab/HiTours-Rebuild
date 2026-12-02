@@ -205,7 +205,7 @@ const LivePrice = ({ detail, size }) => {
   const live = useLive(product, rooms);
   const q = quote(product, date, rooms);
   if (!live) return <p className="eg-body-md text-[#6F777C]" data-testid="live-price-loading">Getting live prices…</p>;
-  if (!q.total) return <SalePrice price={live.from_adult} fromLabel={price.from} perLabel={price.perPerson} size={size} noSale testId="live-price-from" />;
+  if (!q.total) return <SalePrice price={live.from_adult} fromLabel={price.from} perLabel={price.perPerson} size={size} noSale={!detail.fixedDiscountPercent} fixedDiscountPercent={detail.fixedDiscountPercent} testId="live-price-from" />;
   return (
     <div className="flex flex-col gap-0.5" data-testid="live-price">
       <span className="eg-label-md text-[#1E7B4B]">Live price · check-in {fmtBookDate(date, { day: 'numeric', month: 'short' })} · {q.adults} adult{q.adults === 1 ? '' : 's'}{q.children ? ` · ${q.children} child${q.children === 1 ? '' : 'ren'}` : ''}</span>

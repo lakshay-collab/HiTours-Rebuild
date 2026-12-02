@@ -51,6 +51,13 @@ def get_object(path: str):
 
 def _load(url: str):
     """Photo from storage; copied in from its source on first use. Returns (bytes, content_type, stored_record or None)."""
+    if not os.environ.get('EMERGENT_LLM_KEY'):
+        src = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=30)
+        src.raise_for_status()
+        ctype = src.headers.get('Content-Type', '').split(';')[0]
+        if not ctype.startswith('image/') or len(src.content) > MAX_BYTES:
+            raise ValueError('Not an image we can store')
+        return src.content, ctype, None
     path = f'{APP_NAME}/media/{hashlib.sha1(url.encode()).hexdigest()}'
     found = get_object(path)
     if found:

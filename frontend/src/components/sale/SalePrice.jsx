@@ -40,14 +40,20 @@ const useCountDown = (from, to, duration = 1400) => {
 };
 
 // Props: price (number) · from/per labels · size: 'card' | 'detail' | 'bar'
-export default function SalePrice({ price, fromLabel = 'From', perLabel = 'per person', size = 'card', testId = 'sale-price', className = '', noSale = false }) {
-  const discounted = noSale ? price : salePrice(price);
-  const struck = noSale ? price : listPrice(price);
+// fixedDiscountPercent: a genuine, approved reference-price discount for a specific package (e.g. 10),
+// independent of the site-wide merchandising calendar above. When set, the struck-through price is
+// computed honestly as price / (1 - fixedDiscountPercent/100) and the badge reads that same percent;
+// the displayed selling price itself is never changed.
+export default function SalePrice({ price, fromLabel = 'From', perLabel = 'per person', size = 'card', testId = 'sale-price', className = '', noSale = false, fixedDiscountPercent = 0 }) {
+  const fixed = fixedDiscountPercent > 0 && typeof price === 'number';
+  const discounted = fixed ? price : (noSale ? price : salePrice(price));
+  const struck = fixed ? Math.round(price / (1 - fixedDiscountPercent / 100)) : (noSale ? price : listPrice(price));
+  const badgePercent = fixed ? fixedDiscountPercent : OFF;
   const [ref, shown] = useCountDown(struck, discounted);
   const priceCls = { card: 'eg-price', detail: 'eg-price', bar: 'eg-price !text-[20px] !leading-6 md:!text-[22px]' }[size];
   const labelCls = size === 'bar' ? 'eg-body-sm' : 'eg-body-md';
 
-  if (!SALE || noSale || typeof price !== 'number') {
+  if (!fixed && (!SALE || noSale || typeof price !== 'number')) {
     return (
       <p className={`flex items-baseline gap-1.5 text-[#6F777C] ${className}`} data-testid={testId}>
         <span className={labelCls}>{fromLabel}</span>
@@ -61,7 +67,7 @@ export default function SalePrice({ price, fromLabel = 'From', perLabel = 'per p
     <div ref={ref} className={`flex flex-col gap-0.5 ${className}`} data-testid={testId}>
       <span className="flex items-center gap-2 text-[#6F777C]">
         <span className={`${labelCls} line-through decoration-[1.5px] decoration-[#E03A3E]/70`} data-testid={`${testId}-original`}>{formatInr(struck)}</span>
-        <span className="inline-flex items-center rounded-md px-1.5 h-5 text-[11px] leading-none font-semibold tracking-wide" style={{ background: T.inkSoft, color: T.ink }} data-testid={`${testId}-save`}>SAVE {OFF}%</span>
+        <span className="inline-flex items-center rounded-md px-1.5 h-5 text-[11px] leading-none font-semibold tracking-wide" style={{ background: T.inkSoft, color: T.ink }} data-testid={`${testId}-save`}>SAVE {badgePercent}%</span>
       </span>
       <span className="flex items-baseline gap-1.5 text-[#6F777C]">
         <span className={labelCls}>{fromLabel}</span>

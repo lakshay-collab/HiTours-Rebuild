@@ -6,6 +6,7 @@ import { metaTracking } from '../../lib/metaTracking';
 import { BOOKABLE, decodeRooms, encodeRooms, fromISO, toISO, addDays, fmtDate, fmtInr, quote, useLive, readVerified, daysUntil, DEPOSIT_MIN_DAYS } from '../../booking/bookable';
 import { DepartureCalendar } from './DepartureCalendar';
 import { RoomsPicker } from './RoomsPicker';
+import SalePrice from '../sale/SalePrice';
 
 const LiveDetailsModal = lazy(() => import('./LiveDetailsModal'));
 export const bookCta = 'inline-flex items-center justify-center gap-2 w-full h-14 rounded-full bg-[#E75E26] hover:bg-[#CF4F1B] text-white eg-title-lg shadow-[0_8px_20px_-8px_rgba(231,94,38,0.8)] transition-[background-color,transform] active:scale-[0.98] disabled:opacity-40';
@@ -118,8 +119,7 @@ export default function LiveBookingCard({ detail, onExpert, ratings, below }) {
         </div>
       ) : (
         <div data-testid="live-price-from">
-          <p className="eg-label-md text-[#5B6B74]">From</p>
-          <p className="flex items-baseline gap-1.5"><span className="eg-price text-[#002131] tabular-nums">{fmtInr(live.from_adult)}</span><span className="eg-body-md text-[#5B6B74]">per person</span></p>
+          <SalePrice price={live.from_adult} fromLabel="From" perLabel="per person" size="detail" noSale={!product.fixedDiscountPercent} fixedDiscountPercent={product.fixedDiscountPercent} testId="live-price-from-value" />
         </div>
       )}
       <div className="rounded-xl border border-[#E4E3DB] divide-y divide-[#E4E3DB] overflow-hidden" data-testid="live-trip-editor">

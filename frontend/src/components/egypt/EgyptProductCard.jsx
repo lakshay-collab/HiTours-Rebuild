@@ -73,7 +73,7 @@ export default function EgyptProductCard({ p, index = 0 }) {
             </div>
           )}
           <div className="mt-auto pt-4 flex items-end justify-between gap-3">
-            <SalePrice price={p.price} noSale={p.noSale} testId="eg-product-price" />
+            <SalePrice price={p.price} noSale={p.noSale} fixedDiscountPercent={p.fixedDiscountPercent} testId="eg-product-price" />
           </div>
         </div>
       </Wrap>

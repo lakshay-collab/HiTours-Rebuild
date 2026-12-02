@@ -36,7 +36,6 @@ import { bestOfSingaporeThailandBySlug } from './bestOfSingaporeThailandData';
 import { luxuryPhuketSamuiKrabiBySlug } from './luxuryPhuketSamuiKrabiData';
 import { bestOfPattayaBangkokPhuketBySlug } from './bestOfPattayaBangkokPhuketData';
 import { classicKrabiPhuketHolidayBySlug } from './classicKrabiPhuketHolidayData';
-import { baliPhuketIslandEscapeBySlug } from './baliPhuketIslandEscapeData';
 import { honeymoonTrailPhuketKrabiSamuiBySlug } from './honeymoonTrailPhuketKrabiSamuiData';
 import { coastalMagicPhuketKrabiBySlug } from './coastalMagicPhuketKrabiData';
 import { bestOfThailandMalaysiaBySlug } from './bestOfThailandMalaysiaData';
@@ -61,43 +60,7 @@ import { singaporePenangRoyalCaribbeanBySlug } from './singaporePenangRoyalCarib
 import { disneyAdventureCruiseSingaporeBySlug } from './disneyAdventureCruiseSingaporeData';
 import { singaporeMalaysiaHoneymoonBySlug } from './singaporeMalaysiaHoneymoonData';
 import { singaporeMalaysiaSentosaGentingBySlug } from './singaporeMalaysiaSentosaGentingData';
-import { bestOfBaliUbudAndKutaBySlug } from './bestOfBaliUbudAndKutaData';
-import { magicalBaliHolidayWithFlightsBySlug } from './magicalBaliHolidayWithFlightsData';
-import { luxuryBaliEscapeMountBaturBySlug } from './luxuryBaliEscapeMountBaturData';
-import { baliHoneymoonCandlelightDinnerBySlug } from './baliHoneymoonCandlelightDinnerData';
-import { romanticBaliNusaPenidaBySlug } from './romanticBaliNusaPenidaData';
-import { baliAdventureRaftingNusaPenidaBySlug } from './baliAdventureRaftingNusaPenidaData';
-import { baliCouplesEscapeNightSafariBySlug } from './baliCouplesEscapeNightSafariData';
-import { baliHoneymoonSeminyakBySlug } from './baliHoneymoonSeminyakData';
-import { singaporeBaliHoneymoonBySlug } from './singaporeBaliHoneymoonData';
 import { baliHoneymoonPirateCruiseBySlug } from './baliHoneymoonPirateCruiseData';
-import { romanticBaliSunsetCruiseBySlug } from './romanticBaliSunsetCruiseData';
-import { bestOfBaliFlightsNusaPenidaBySlug } from './bestOfBaliFlightsNusaPenidaData';
-import { grandBaliSafariKecakBySlug } from './grandBaliSafariKecakData';
-import { shortBaliEscapeFlightsBySlug } from './shortBaliEscapeFlightsData';
-import { classicBaliHoneymoonSwingBySlug } from './classicBaliHoneymoonSwingData';
-import { highlightsOfBaliNusaPenidaUluwatuBySlug } from './highlightsOfBaliNusaPenidaUluwatuData';
-import { bestOfBaliSunsetCruiseBySlug } from './bestOfBaliSunsetCruiseData';
-import { romanticBaliVintageCarBySlug } from './romanticBaliVintageCarData';
-import { baliEscapeBeachClubAtvBySlug } from './baliEscapeBeachClubAtvData';
-import { singaporeMalaysiaBaliHoneymoonBySlug } from './singaporeMalaysiaBaliHoneymoonData';
-import { baliSingaporeFamilyHolidayBySlug } from './baliSingaporeFamilyHolidayData';
-import { classicBaliGroupHolidayBySlug } from './classicBaliGroupHolidayData';
-import { baliFamilyHolidayNusaPenidaBySlug } from './baliFamilyHolidayNusaPenidaData';
-import { hongKongBaliHolidayBySlug } from './hongKongBaliHolidayData';
-import { baliFamilyEscapeBaturJeepBySlug } from './baliFamilyEscapeBaturJeepData';
-import { grandSingaporeMalaysiaBaliBySlug } from './grandSingaporeMalaysiaBaliData';
-import { bestOfThailandSingaporeMalaysiaBaliBySlug } from './bestOfThailandSingaporeMalaysiaBaliData';
-import { romanticBaliSidemenSeminyakBySlug } from './romanticBaliSidemenSeminyakData';
-import { baliFamilyFlightsSafariBySlug } from './baliFamilyFlightsSafariData';
-import { classicBaliBreakRaftingBySlug } from './classicBaliBreakRaftingData';
-import { baliHoneymoonRooftopDinnerBySlug } from './baliHoneymoonRooftopDinnerData';
-import { baliCouplesEscapeRaftingBySlug } from './baliCouplesEscapeRaftingData';
-import { grandBaliCouplesNusaPenidaBySlug } from './grandBaliCouplesNusaPenidaData';
-import { grandBaliFamilyWaterbomBySlug } from './grandBaliFamilyWaterbomData';
-import { baliBucketListFlightsBySlug } from './baliBucketListFlightsData';
-import { baliCouplesHolidayFlightsBySlug } from './baliCouplesHolidayFlightsData';
-import { baliAndPhuketHolidayBySlug } from './baliAndPhuketHolidayData';
 import { discoverJapanFujiKyotoBySlug } from './discoverJapanFujiKyotoData';
 import { jewelsOfJapanMountFujiBySlug } from './jewelsOfJapanMountFujiData';
 import { legendsOfJapanHiroshimaBySlug } from './legendsOfJapanHiroshimaData';
@@ -312,6 +275,13 @@ import { sriLankaWeekendBentotaColomboBySlug } from './sriLankaWeekendBentotaCol
 import { jewelsOfSriLankaKandyBentotaColomboBySlug } from './jewelsOfSriLankaKandyBentotaColomboData';
 import { sriLankaShortBreakKandyColomboBySlug } from './sriLankaShortBreakKandyColomboData';
 
+import { baliPhuketIslandEscapeBySlug } from './baliPhuketIslandEscapeData';
+import { singaporeBaliHoneymoonBySlug } from './singaporeBaliHoneymoonData';
+import { singaporeMalaysiaBaliHoneymoonBySlug } from './singaporeMalaysiaBaliHoneymoonData';
+import { baliSingaporeFamilyHolidayBySlug } from './baliSingaporeFamilyHolidayData';
+import { grandSingaporeMalaysiaBaliBySlug } from './grandSingaporeMalaysiaBaliData';
+import { bestOfThailandSingaporeMalaysiaBaliBySlug } from './bestOfThailandSingaporeMalaysiaBaliData';
+import { baliAndPhuketHolidayBySlug } from './baliAndPhuketHolidayData';
 export const BY_SLUG = {
   [detail0.slug]: { detail: detail0, route: route0, glance: glance0, crumbs: crumbs0 },
   [detail1.slug]: { detail: detail1, route: route1, glance: glance1, crumbs: crumbs1 },
@@ -349,7 +319,6 @@ export const BY_SLUG = {
   ...luxuryPhuketSamuiKrabiBySlug,
   ...bestOfPattayaBangkokPhuketBySlug,
   ...classicKrabiPhuketHolidayBySlug,
-  ...baliPhuketIslandEscapeBySlug,
   ...honeymoonTrailPhuketKrabiSamuiBySlug,
   ...coastalMagicPhuketKrabiBySlug,
   ...bestOfThailandMalaysiaBySlug,
@@ -374,43 +343,7 @@ export const BY_SLUG = {
   ...disneyAdventureCruiseSingaporeBySlug,
   ...singaporeMalaysiaHoneymoonBySlug,
   ...singaporeMalaysiaSentosaGentingBySlug,
-  ...bestOfBaliUbudAndKutaBySlug,
-  ...magicalBaliHolidayWithFlightsBySlug,
-  ...luxuryBaliEscapeMountBaturBySlug,
-  ...baliHoneymoonCandlelightDinnerBySlug,
-  ...romanticBaliNusaPenidaBySlug,
-  ...baliAdventureRaftingNusaPenidaBySlug,
-  ...baliCouplesEscapeNightSafariBySlug,
-  ...baliHoneymoonSeminyakBySlug,
-  ...singaporeBaliHoneymoonBySlug,
   ...baliHoneymoonPirateCruiseBySlug,
-  ...romanticBaliSunsetCruiseBySlug,
-  ...bestOfBaliFlightsNusaPenidaBySlug,
-  ...grandBaliSafariKecakBySlug,
-  ...shortBaliEscapeFlightsBySlug,
-  ...classicBaliHoneymoonSwingBySlug,
-  ...highlightsOfBaliNusaPenidaUluwatuBySlug,
-  ...bestOfBaliSunsetCruiseBySlug,
-  ...romanticBaliVintageCarBySlug,
-  ...baliEscapeBeachClubAtvBySlug,
-  ...singaporeMalaysiaBaliHoneymoonBySlug,
-  ...baliSingaporeFamilyHolidayBySlug,
-  ...classicBaliGroupHolidayBySlug,
-  ...baliFamilyHolidayNusaPenidaBySlug,
-  ...hongKongBaliHolidayBySlug,
-  ...baliFamilyEscapeBaturJeepBySlug,
-  ...grandSingaporeMalaysiaBaliBySlug,
-  ...bestOfThailandSingaporeMalaysiaBaliBySlug,
-  ...romanticBaliSidemenSeminyakBySlug,
-  ...baliFamilyFlightsSafariBySlug,
-  ...classicBaliBreakRaftingBySlug,
-  ...baliHoneymoonRooftopDinnerBySlug,
-  ...baliCouplesEscapeRaftingBySlug,
-  ...grandBaliCouplesNusaPenidaBySlug,
-  ...grandBaliFamilyWaterbomBySlug,
-  ...baliBucketListFlightsBySlug,
-  ...baliCouplesHolidayFlightsBySlug,
-  ...baliAndPhuketHolidayBySlug,
   ...discoverJapanFujiKyotoBySlug,
   ...jewelsOfJapanMountFujiBySlug,
   ...legendsOfJapanHiroshimaBySlug,
@@ -624,5 +557,12 @@ export const BY_SLUG = {
   ...sriLankanSplendourKandyNuwaraEliyaBentotaFiveDaysBySlug,
   ...sriLankaWeekendBentotaColomboBySlug,
   ...jewelsOfSriLankaKandyBentotaColomboBySlug,
-  ...sriLankaShortBreakKandyColomboBySlug
+  ...sriLankaShortBreakKandyColomboBySlug,
+  ...baliPhuketIslandEscapeBySlug,
+  ...singaporeBaliHoneymoonBySlug,
+  ...singaporeMalaysiaBaliHoneymoonBySlug,
+  ...baliSingaporeFamilyHolidayBySlug,
+  ...grandSingaporeMalaysiaBaliBySlug,
+  ...bestOfThailandSingaporeMalaysiaBaliBySlug,
+  ...baliAndPhuketHolidayBySlug,
 };

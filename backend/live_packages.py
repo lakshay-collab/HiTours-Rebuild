@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from bookings import MIN_LEAD_DAYS, Room, ist_today, last_bookable, round10
 from sheet_rates import get_rates
+import bali10_live
 
 router = APIRouter(prefix='/api/live-packages')
 
@@ -93,6 +94,8 @@ def price(rates: dict, pkg: dict, checkin: date, rooms: List[Room]):
 async def live_quote(db, key: str, checkin: date, rooms: List[Room]):
     if len(rooms) > MAX_ROOMS:
         raise HTTPException(400, f'Book up to {MAX_ROOMS} rooms online')
+    if key in bali10_live.PACKAGES:
+        return await bali10_live.live_quote(key, checkin, rooms)
     return price(await get_rates(db), PACKAGES[key], checkin, rooms)
 
 
@@ -109,6 +112,9 @@ def _rooms(raw: str) -> List[Room]:
 def register(db):
     @router.get('/{key}/calendar')
     async def calendar(key: str, rooms: str = Query('2-0')):
+        if key in bali10_live.PACKAGES:
+            _rooms(rooms)  # validates room shape/count, same as the existing path
+            return bali10_live.calendar(key, rooms)
         pkg = PACKAGES.get(key)
         if not pkg:
             raise HTTPException(404, 'Unknown package')
