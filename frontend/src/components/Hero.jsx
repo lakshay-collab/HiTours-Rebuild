@@ -3,6 +3,7 @@ import { hero } from '../mock';
 import SearchBar from './SearchBar';
 import HappyCustomers from './HappyCustomers';
 import SaleBadge from './sale/SaleBadge';
+import { AskHiInlineButton } from './askhi/AskHiButton';
 
 // Poster paints immediately (preloaded in index.html); the right-sized clip streams in behind it and fades up once it can play.
 const pickClip = () => {
@@ -59,8 +60,9 @@ export default function Hero() {
             {hero.title[0]}<br className="hidden md:block" /> {hero.title[1]}
           </h1>
         </div>
-        <div className="w-full md:w-[552px]">
-          <SearchBar id="hero" />
+        <div className="w-full md:w-[552px] flex items-center gap-2 sm:gap-3">
+          <div className="flex-1 min-w-0"><SearchBar id="hero" /></div>
+          <AskHiInlineButton />
         </div>
         <HappyCustomers tone="dark" className="-mt-2 md:-mt-3" />
       </div>

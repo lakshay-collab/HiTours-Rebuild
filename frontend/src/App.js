@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate, useParams, useLocation, useNavi
 import { useLayoutEffect, useEffect } from 'react';
 import { WhatsAppWidget } from './components/WhatsAppWidget';
 import { LeadModalProvider } from './components/egypt/LeadModalProvider';
+import { AskHiProvider } from './askhi/AskHiContext';
+import AskHiPanel from './components/askhi/AskHiPanel';
+import { AskHiLauncher } from './components/askhi/AskHiButton';
 import Home from './pages/Home';
 import EgyptHolidays from './pages/EgyptHolidays';
 import EgyptDetail from './pages/EgyptDetail';
@@ -120,6 +123,9 @@ function App() {
         <ScrollToTop />
         <PixelPageView />
         <WhatsAppWidget />
+        <AskHiProvider>
+        <AskHiLauncher />
+        <AskHiPanel />
         <LeadModalProvider>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -237,6 +243,7 @@ function App() {
           <Route path="/afrika/aegypten" element={<LegacyRedirect />} />
         </Routes>
         </LeadModalProvider>
+        </AskHiProvider>
       </BrowserRouter>
     </div>
   );

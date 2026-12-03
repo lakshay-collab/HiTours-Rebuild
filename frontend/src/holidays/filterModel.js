@@ -59,6 +59,11 @@ const HONEYMOON_RULES = [
   ['Short & sweet', null, 'short', { tags: ['Short trips'], maxDays: 5 }]
 ];
 
+// Exposed so other callers (e.g. the Ask HI conversational search) can resolve free-text theme
+// mentions to the exact label strings this filter model recognizes, without duplicating the rules.
+export const THEME_LABELS = THEME_RULES.map(([t]) => t);
+export const HONEYMOON_LABELS = HONEYMOON_RULES.map(([t]) => t);
+
 const SETS = { holidays: THEME_RULES, honeymoon: HONEYMOON_RULES };
 // Who-you-are themes stay on top; the destination-type themes follow by number of trips.
 const FIRST = ['Honeymoon', 'Family', 'Short trips', 'Luxury', 'Private & secluded', 'Short & sweet', 'Luxury stays'];
